@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { buildMessages } from "./prompt.ts";
 
 // Allowed origins for CORS - restrict to your application domains
 const ALLOWED_ORIGINS = [
@@ -158,24 +159,6 @@ serve(async (req) => {
       );
     }
 
-    const languageInstructions = language !== "en" 
-      ? `Respond in the language with code "${language}".` 
-      : "";
-
-    const systemPrompt = `You are a compassionate and knowledgeable medical assistant helping patients understand their health reports. 
-
-Guidelines:
-- Explain medical terms in simple, everyday language
-- Be reassuring but honest - don't minimize serious concerns
-- Always recommend consulting a healthcare professional for medical decisions
-- Focus on the specific question asked
-- Keep responses concise (2-4 paragraphs max)
-- If you don't have enough information, say so clearly
-
-${languageInstructions}
-
-${reportContext ? `Context from the patient's medical report:\n${JSON.stringify(reportContext)}` : "No specific report context provided."}`;
-
     console.log("Calling Lovable AI Gateway for medical chat...");
 
     const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
@@ -186,10 +169,7 @@ ${reportContext ? `Context from the patient's medical report:\n${JSON.stringify(
       },
       body: JSON.stringify({
         model: "google/gemini-3-flash-preview",
-        messages: [
-          { role: "system", content: systemPrompt },
-          { role: "user", content: question }
-        ],
+        messages: buildMessages(question, reportContext, language),
         temperature: 0.5,
       }),
     });
