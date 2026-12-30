@@ -164,6 +164,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_report_list: {
+        Args: { _before_id?: string; _before_time?: string; _search?: string }
+        Returns: Json
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

@@ -91,6 +91,9 @@ export const Header = ({ selectedLanguage, onLanguageChange }: HeaderProps) => {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 {isAdmin && (
+                  <DropdownMenuItem onClick={() => navigate('/admin/reports')}>Patient reports</DropdownMenuItem>
+                )}
+                {isAdmin && (
                   <DropdownMenuItem onClick={() => navigate('/admin/support')}>Support inbox</DropdownMenuItem>
                 )}
                 <DropdownMenuItem onClick={handleSignOut} className="gap-2 text-destructive">

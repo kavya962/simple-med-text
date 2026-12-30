@@ -139,6 +139,7 @@ const AdminSupport = () => {
       <div className="container mx-auto px-4 py-8 max-w-5xl">
         <Link to="/" className="inline-flex items-center gap-1 text-sm text-muted-foreground mb-4"><ArrowLeft className="w-4 h-4" />Back</Link>
         <h1 className="text-2xl font-semibold mb-6">Support</h1>
+        <Link to="/admin/reports" className="inline-block text-primary underline mb-4">Patient reports</Link>
         <Tabs defaultValue="inbox">
           <TabsList><TabsTrigger value="inbox">Inbox</TabsTrigger><TabsTrigger value="articles">Help articles</TabsTrigger></TabsList>
           <TabsContent value="inbox" className="mt-4"><Inbox /></TabsContent>

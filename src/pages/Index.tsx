@@ -222,6 +222,7 @@ const Index = () => {
               onFileSelect={handleFileSelect}
               isProcessing={isProcessing}
             />
+            <p className="text-sm text-muted-foreground">Your saved report explanations can be viewed by MediClear admins to help you. Other patients cannot view them.</p>
             
             {analysis && (
               <ReportAnalysis analysis={analysis} />
